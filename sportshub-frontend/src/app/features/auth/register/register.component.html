@@ -1,0 +1,47 @@
+<div style="display:flex;justify-content:center;margin-top:60px">
+  <mat-card style="width:420px">
+    <mat-card-header>
+      <mat-card-title>Create Account</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+        <mat-form-field>
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="full_name">
+          @if (form.get('full_name')?.errors?.['server']) {
+            <mat-error>{{ form.get('full_name')?.errors?.['server'] }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email">
+          @if (form.get('email')?.errors?.['server']) {
+            <mat-error>{{ form.get('email')?.errors?.['server'] }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Password (min 8 chars)</mat-label>
+          <input matInput formControlName="password" type="password">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Phone (optional)</mat-label>
+          <input matInput formControlName="phone">
+        </mat-form-field>
+
+        @if (serverError()) {
+          <p class="mat-error-msg">{{ serverError() }}</p>
+        }
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading()">
+          @if (loading()) { <mat-spinner diameter="20" /> } @else { Register }
+        </button>
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/login">Already have an account? Sign In</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

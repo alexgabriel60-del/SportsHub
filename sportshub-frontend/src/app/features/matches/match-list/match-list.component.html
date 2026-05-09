@@ -1,0 +1,25 @@
+<div style="display:flex;align-items:center;margin-bottom:24px">
+  <h2 style="margin:0">Matches</h2>
+  <span class="spacer"></span>
+  @if (auth.isLoggedIn()) {
+    <a mat-raised-button color="primary" routerLink="/matches/matchmaking">Find My Match</a>
+  }
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+  @for (m of matches(); track m.id) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ m.match_type | titlecase }} Match</mat-card-title>
+        <mat-card-subtitle>{{ m.scheduled_at | date:'medium' }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Players: {{ m.participant_count ?? 0 }} / {{ m.max_players }}</p>
+        <p>Duration: {{ m.duration_minutes }} min</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button [routerLink]="['/matches', m.id]">View</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>

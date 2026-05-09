@@ -1,0 +1,30 @@
+@if (match()) {
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ match()!.match_type | titlecase }} Match</mat-card-title>
+      <mat-card-subtitle>{{ match()!.scheduled_at | date:'full' }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Status: {{ match()!.status | titlecase }}</p>
+      <p>Duration: {{ match()!.duration_minutes }} min</p>
+      <p>Players: {{ match()!.participants.length }} / {{ match()!.max_players }}</p>
+      <mat-divider />
+      <h3>Participants</h3>
+      <mat-list>
+        @for (p of match()!.participants; track p.user_id) {
+          <mat-list-item>{{ p.full_name }}</mat-list-item>
+        }
+      </mat-list>
+    </mat-card-content>
+    <mat-card-actions>
+      @if (auth.isLoggedIn() && match()!.status === 'scheduled') {
+        @if (!isParticipant()) {
+          <button mat-raised-button color="primary" (click)="join()">Join</button>
+        } @else {
+          <button mat-raised-button color="warn" (click)="leave()">Leave</button>
+        }
+      }
+      @if (actionError()) { <span style="margin-left:8px">{{ actionError() }}</span> }
+    </mat-card-actions>
+  </mat-card>
+}

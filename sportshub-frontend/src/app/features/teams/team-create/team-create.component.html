@@ -1,0 +1,25 @@
+<mat-card style="max-width:500px;margin:0 auto">
+  <mat-card-header><mat-card-title>Create Team</mat-card-title></mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+      <mat-form-field>
+        <mat-label>Team Name</mat-label>
+        <input matInput formControlName="name">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Sport ID</mat-label>
+        <input matInput formControlName="sport_id" type="number">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Skill Level (1-10, optional)</mat-label>
+        <input matInput formControlName="skill_level" type="number">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="3"></textarea>
+      </mat-form-field>
+      @if (error()) { <p class="mat-error-msg">{{ error() }}</p> }
+      <button mat-raised-button color="primary" type="submit">Create</button>
+    </form>
+  </mat-card-content>
+</mat-card>

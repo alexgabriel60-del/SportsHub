@@ -1,0 +1,41 @@
+@if (team()) {
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ team()!.name }}</mat-card-title>
+      <mat-card-subtitle>Skill: {{ team()!.skill_level ?? 'Open' }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ team()!.description }}</p>
+      <mat-divider />
+      <h3>Members</h3>
+      <mat-list>
+        @for (m of team()!.members; track m.user_id) {
+          <mat-list-item>{{ m.full_name }} — {{ m.role_in_team }}</mat-list-item>
+        }
+      </mat-list>
+    </mat-card-content>
+    <mat-card-actions>
+      @if (auth.isLoggedIn() && !isCaptain()) {
+        <button mat-raised-button color="primary" (click)="requestJoin()">Request to Join</button>
+      }
+      @if (joinError()) { <span style="margin-left:8px">{{ joinError() }}</span> }
+    </mat-card-actions>
+  </mat-card>
+
+  @if (isCaptain() && joinRequests().length > 0) {
+    <mat-card style="margin-top:16px">
+      <mat-card-header><mat-card-title>Join Requests</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          @for (r of joinRequests(); track r.id) {
+            <mat-list-item>
+              {{ r.user_id }}
+              <button mat-button color="primary" (click)="approve(r.id)">Approve</button>
+              <button mat-button color="warn" (click)="reject(r.id)">Reject</button>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  }
+}

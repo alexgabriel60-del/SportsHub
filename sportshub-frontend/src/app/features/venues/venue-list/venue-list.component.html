@@ -1,0 +1,17 @@
+<h2>Venues</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+  @for (v of venues(); track v.id) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ v.name }}</mat-card-title>
+        <mat-card-subtitle>{{ v.address }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ v.description ?? 'No description.' }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button [routerLink]="['/venues', v.id]">View Fields</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>

@@ -1,0 +1,71 @@
+<h1>Welcome, {{ auth.currentUser()?.full_name ?? 'Athlete' }}</h1>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px">
+
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>sports_soccer</mat-icon>
+      <mat-card-title>Upcoming Matches</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (upcomingMatches().length === 0) {
+        <p>No upcoming matches.</p>
+      }
+      @for (m of upcomingMatches(); track m.id) {
+        <p>
+          <a [routerLink]="['/matches', m.id]">{{ m.match_type | titlecase }} · {{ m.scheduled_at | date:'short' }}</a>
+        </p>
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/matches">All Matches</a>
+      <a mat-button color="primary" routerLink="/matches/matchmaking">Find Match</a>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>event</mat-icon>
+      <mat-card-title>My Bookings</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (myBookings().length === 0) {
+        <p>No bookings yet.</p>
+      }
+      @for (b of myBookings(); track b.id) {
+        <p>{{ b.start_at | date:'short' }} · {{ b.status | titlecase }}</p>
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/bookings">All Bookings</a>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>group</mat-icon>
+      <mat-card-title>Teams</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Browse teams or create your own.</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/teams">Browse Teams</a>
+      <a mat-button color="primary" routerLink="/teams/create">Create Team</a>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>place</mat-icon>
+      <mat-card-title>Venues</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Find venues near you and book a field.</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/venues">Browse Venues</a>
+    </mat-card-actions>
+  </mat-card>
+
+</div>

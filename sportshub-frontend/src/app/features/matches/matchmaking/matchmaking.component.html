@@ -1,0 +1,39 @@
+<h2>Find Your Match</h2>
+<mat-card style="max-width:400px;margin-bottom:24px">
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="search()" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+      <mat-form-field>
+        <mat-label>Sport ID (optional)</mat-label>
+        <input matInput formControlName="sport_id" type="number">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Max Distance (km)</mat-label>
+        <input matInput formControlName="max_distance_km" type="number">
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Search</button>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+@if (searched()) {
+  @if (results().length === 0) {
+    <p>No matches found. Try widening your search.</p>
+  } @else {
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+      @for (m of results(); track m.id) {
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ m.match_type | titlecase }} Match</mat-card-title>
+            <mat-card-subtitle>{{ m.scheduled_at | date:'medium' }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Players: {{ m.participant_count ?? 0 }} / {{ m.max_players }}</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <a mat-button [routerLink]="['/matches', m.id]">View & Join</a>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+}

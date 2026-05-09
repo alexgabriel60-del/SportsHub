@@ -1,0 +1,30 @@
+<div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
+  <h2 style="margin:0">Teams</h2>
+  <span class="spacer"></span>
+  <mat-form-field appearance="outline" style="margin-bottom:-1.25em">
+    <mat-label>Search</mat-label>
+    <input matInput [(ngModel)]="search" (ngModelChange)="load()">
+  </mat-form-field>
+  @if (auth.isLoggedIn()) {
+    <a mat-raised-button color="primary" routerLink="/teams/create">+ Create Team</a>
+  }
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+  @for (t of teams(); track t.id) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ t.name }}</mat-card-title>
+        <mat-card-subtitle>Skill: {{ t.skill_level ?? 'Open' }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ t.description ?? 'No description.' }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button [routerLink]="['/teams', t.id]">View</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>
+
+<mat-paginator [length]="total()" [pageSize]="20" (page)="onPage($event)" />

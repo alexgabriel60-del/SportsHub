@@ -1,0 +1,21 @@
+@if (venue()) {
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ venue()!.name }}</mat-card-title>
+      <mat-card-subtitle>{{ venue()!.address }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ venue()!.description }}</p>
+      <mat-divider />
+      <h3>Fields</h3>
+      <mat-list>
+        @for (f of fields(); track f.id) {
+          <mat-list-item>
+            <span matListItemTitle>{{ f.name }}</span>
+            <span matListItemLine>Capacity: {{ f.capacity }} · €{{ f.price_per_hour }}/hr · {{ f.surface_type ?? 'N/A' }}</span>
+          </mat-list-item>
+        }
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+}
