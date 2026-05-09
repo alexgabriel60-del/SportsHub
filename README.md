@@ -70,6 +70,67 @@ flask --app wsgi run
 
 ---
 
+## Frontend (Angular 20)
+
+The `sportshub-frontend/` folder contains the Angular 20 SPA that consumes this API.
+
+### Prerequisites
+- Node.js 20+
+- npm 10+
+
+### Start the dev server
+
+```bash
+cd sportshub-frontend
+npm install        # first time only
+npm start          # or: npx ng serve
+```
+
+Browse to **`http://localhost:4200`**.
+
+The dev server proxies all `/api` requests to `http://localhost:5000` via `proxy.conf.json`, so no CORS configuration is needed in development.
+
+### Full-stack (backend + frontend together)
+
+```bash
+# Terminal 1 — backend (Docker)
+docker compose up
+
+# Terminal 2 — frontend
+cd sportshub-frontend
+npm start
+```
+
+Or with local Flask:
+
+```bash
+# Terminal 1
+flask --app wsgi run          # http://localhost:5000
+
+# Terminal 2
+cd sportshub-frontend
+npm start                     # http://localhost:4200
+```
+
+### Production build
+
+```bash
+cd sportshub-frontend
+npm run build
+# Output: sportshub-frontend/dist/sportshub-frontend/
+```
+
+### Demo credentials (after seeding)
+
+| Email | Password | Role |
+|---|---|---|
+| `admin@sportshub.local` | `Admin1234!` | admin |
+| `player1@sportshub.local` | `Demo1234!` | user |
+| `captain1@sportshub.local` | `Demo1234!` | user, team_captain |
+| `owner1@sportshub.local` | `Demo1234!` | user |
+
+---
+
 ## Running Tests
 
 Unit tests (SQLite, no Postgres needed):
@@ -393,4 +454,5 @@ flask --app wsgi db history
 ## Design Spec & Plan
 
 - [Design Spec](docs/superpowers/specs/2026-05-09-sportshub-backend-design.md)
-- [Implementation Plan](docs/superpowers/plans/2026-05-09-sportshub-backend.md)
+- [Backend Implementation Plan](docs/superpowers/plans/2026-05-09-sportshub-backend.md)
+- [Frontend Implementation Plan](docs/superpowers/plans/2026-05-09-sportshub-frontend.md)
