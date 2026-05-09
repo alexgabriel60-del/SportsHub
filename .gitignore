@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude / superpowers (per user CLAUDE.md)
+CLAUDE.md
+.claude/
+
+# Docker / db
+*.sqlite
+*.db
+postgres-data/
+
+# Logs
+*.log
