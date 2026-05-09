@@ -1,99 +1,81 @@
 # SportsHub API
 
-A production-minded REST API for sports team-matching and venue-booking. Built with **APIFlask**, **SQLAlchemy 2.x**, **PostgreSQL 16**, and **Flask-JWT-Extended**.
+A REST API for sports team-matching and venue-booking.
+Built with **APIFlask**, **SQLAlchemy 2.x**, **PostgreSQL 16**, and **Flask-JWT-Extended**.
 
 ---
 
-## Quick Start (Docker — recommended)
+## 🚀 Quick Start — The Easiest Way (Docker)
 
-```bash
-# 1. Clone or download the project
-cd StanMalita
+> **Think of Docker like a magic box.** You press one button and it sets up the database, runs the backend, and fills it with demo data — all automatically. You don't need to install Python or PostgreSQL yourself.
 
-# 2. Start everything (runs migrations + seed automatically)
-docker compose up --build
+### What you need first
 
-# API:     http://localhost:5000
-# Swagger: http://localhost:5000/docs
-# OpenAPI: http://localhost:5000/openapi.json
-```
-
-Default credentials after seed:
-| Email | Password | Role |
+| Tool | Why you need it | Download |
 |---|---|---|
-| `admin@sportshub.local` | `Admin1234!` | admin |
-| `player1@sportshub.local` | `Demo1234!` | user |
-| `captain1@sportshub.local` | `Demo1234!` | user, team_captain |
-| `owner1@sportshub.local` | `Demo1234!` | user |
+| **Docker Desktop** | Runs the backend + database in one command | [docker.com/get-started](https://www.docker.com/get-started/) |
+| **Node.js 20+** | Runs the Angular frontend | [nodejs.org](https://nodejs.org/) |
+| **Git** | To download this project | [git-scm.com](https://git-scm.com/) |
 
----
+### Step 1 — Download the project
 
-## Quick Start (Local)
-
-### Prerequisites
-- Python 3.12+
-- PostgreSQL 16 running locally (or via Docker)
+Open a terminal (PowerShell on Windows) and run:
 
 ```bash
-# 1. Create virtualenv
-python -m venv .venv
-
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-
-# macOS/Linux:
-source .venv/bin/activate
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Set up environment
-cp .env.example .env
-# Edit .env and set DATABASE_URL, SECRET_KEY, JWT_SECRET_KEY
-
-# 4. Start a local Postgres instance (optional — if not already running)
-docker run -d --name pg-sportshub \
-  -e POSTGRES_USER=sportshub \
-  -e POSTGRES_PASSWORD=sportshub \
-  -e POSTGRES_DB=sportshub \
-  -p 5432:5432 postgres:16
-
-# 5. Run migrations
-flask --app wsgi db upgrade
-
-# 6. Seed demo data
-flask --app wsgi seed
-
-# 7. Start development server
-flask --app wsgi run
+git clone <your-repo-url> StanMalita
+cd StanMalita
 ```
 
----
+> 💡 If you already downloaded it, just `cd` into the folder where this README lives.
 
-## Frontend (Angular 20)
+### Step 2 — Start the backend
 
-The `sportshub-frontend/` folder contains the Angular 20 SPA that consumes this API.
+```bash
+docker compose up --build
+```
 
-### Prerequisites
-- Node.js 20+
-- npm 10+
+> ☕ This takes **1–3 minutes** the first time (it's downloading things). After that it's fast.
 
-### Start the dev server
+When you see something like `Running on http://0.0.0.0:5000` — **it's ready!**
+
+| What | URL |
+|---|---|
+| API | http://localhost:5000 |
+| Interactive API Docs (Swagger) | http://localhost:5000/docs |
+
+### Step 3 — Start the frontend
+
+Open a **second terminal** window (keep the first one running Docker!) and run:
 
 ```bash
 cd sportshub-frontend
-npm install        # first time only
-npm start          # or: npx ng serve
+npm install
+npm start
 ```
 
-Browse to **`http://localhost:4200`**.
+> 💡 `npm install` only needs to run once — skip it next time.
 
-The dev server proxies all `/api` requests to `http://localhost:5000` via `proxy.conf.json`, so no CORS configuration is needed in development.
+When you see `Local: http://localhost:4200/` — **open that link in your browser!**
 
-### Full-stack (backend + frontend together)
+### Step 4 — Log in
+
+Use one of these demo accounts:
+
+| Email | Password | What they can do |
+|---|---|---|
+| `admin@sportshub.local` | `Admin1234!` | Everything (admin) |
+| `player1@sportshub.local` | `Demo1234!` | Regular user |
+| `captain1@sportshub.local` | `Demo1234!` | Run a team |
+| `owner1@sportshub.local` | `Demo1234!` | Own a venue |
+
+---
+
+## 🔁 Starting it again next time
+
+You don't need to rebuild anything. Just:
 
 ```bash
-# Terminal 1 — backend (Docker)
+# Terminal 1 — backend
 docker compose up
 
 # Terminal 2 — frontend
@@ -101,64 +83,108 @@ cd sportshub-frontend
 npm start
 ```
 
-Or with local Flask:
+---
+
+## 💻 Quick Start (Local — no Docker)
+
+Use this if you don't want Docker or already have PostgreSQL installed.
+
+### What you need
+
+- Python 3.12+
+- PostgreSQL 16 running locally
+
+### Steps
 
 ```bash
-# Terminal 1
-flask --app wsgi run          # http://localhost:5000
+# 1. Create a virtual environment (like a sandbox for Python packages)
+python -m venv .venv
 
-# Terminal 2
-cd sportshub-frontend
-npm start                     # http://localhost:4200
+# 2. Activate it
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+source .venv/bin/activate
+
+# 3. Install Python packages
+pip install -r requirements.txt
+
+# 4. Set up environment variables
+cp .env.example .env
+# Open .env in a text editor and fill in:
+#   DATABASE_URL  →  your Postgres connection string
+#   SECRET_KEY    →  any long random string (32+ chars)
+#   JWT_SECRET_KEY → any other long random string
+
+# 5. (Optional) Start Postgres with Docker if you don't have it installed
+docker run -d --name pg-sportshub \
+  -e POSTGRES_USER=sportshub \
+  -e POSTGRES_PASSWORD=sportshub \
+  -e POSTGRES_DB=sportshub \
+  -p 5432:5432 postgres:16
+
+# 6. Create the database tables
+flask --app wsgi db upgrade
+
+# 7. Fill the database with demo data
+flask --app wsgi seed
+
+# 8. Start the API server
+flask --app wsgi run
 ```
+
+The API will be at **http://localhost:5000**.
+
+---
+
+## 🖥️ Frontend (Angular 20)
+
+The `sportshub-frontend/` folder is the web interface that talks to this API.
+
+### Start the frontend
+
+```bash
+cd sportshub-frontend
+npm install        # first time only
+npm start          # starts at http://localhost:4200
+```
+
+The frontend automatically sends all `/api` requests to the backend at `http://localhost:5000` — no CORS configuration needed in development.
 
 ### Production build
 
 ```bash
 cd sportshub-frontend
 npm run build
-# Output: sportshub-frontend/dist/sportshub-frontend/
+# Output goes to: sportshub-frontend/dist/sportshub-frontend/
 ```
-
-### Demo credentials (after seeding)
-
-| Email | Password | Role |
-|---|---|---|
-| `admin@sportshub.local` | `Admin1234!` | admin |
-| `player1@sportshub.local` | `Demo1234!` | user |
-| `captain1@sportshub.local` | `Demo1234!` | user, team_captain |
-| `owner1@sportshub.local` | `Demo1234!` | user |
 
 ---
 
-## Running Tests
+## 🧪 Running Tests
 
-Unit tests (SQLite, no Postgres needed):
 ```bash
+# Unit tests (no database needed)
 pytest tests/unit/ -v
-```
 
-Integration tests (require Postgres running):
-```bash
+# Integration tests (requires Postgres running)
 pytest tests/integration/ -v
-```
 
-All tests with coverage:
-```bash
+# All tests with coverage report
 pytest --cov=app --cov-report=term-missing
 ```
 
 ---
 
-## Project Layout
+## 📁 Project Layout
 
 ```
-sportshub/
+StanMalita/
 ├── app/
-│   ├── __init__.py          # APIFlask app factory
-│   ├── config.py            # Dev / Test / Prod config classes
-│   ├── extensions.py        # db, migrate, jwt, limiter, cors singletons
-│   ├── auth/                # Auth blueprint (register, login, refresh, logout, me)
+│   ├── __init__.py          # App factory
+│   ├── config.py            # Dev / Test / Prod config
+│   ├── extensions.py        # db, jwt, cors, etc.
+│   ├── auth/                # Register, login, refresh, logout, /me
 │   ├── api/v1/
 │   │   ├── users/           # User CRUD + password change
 │   │   ├── sports/          # Sports listing + admin CRUD
@@ -173,14 +199,15 @@ sportshub/
 │   │   ├── achievements/    # Achievements system
 │   │   ├── reports/         # Content reports
 │   │   └── availability/    # User weekly availability
-│   ├── models/              # SQLAlchemy models (one file per aggregate)
-│   ├── core/                # errors, pagination, logging, security, geo
+│   ├── models/              # SQLAlchemy models
+│   ├── core/                # Errors, pagination, logging, security, geo
 │   └── seeds/seed.py        # Demo data
 ├── migrations/              # Alembic (Flask-Migrate)
+├── sportshub-frontend/      # Angular 20 SPA
 ├── tests/
-│   ├── unit/                # Pure unit tests (no DB)
-│   └── integration/         # HTTP integration tests
-├── .env.example
+│   ├── unit/
+│   └── integration/
+├── .env.example             # ← copy this to .env and fill it in
 ├── docker-compose.yml
 ├── Dockerfile
 └── requirements.txt
@@ -188,23 +215,24 @@ sportshub/
 
 ---
 
-## Auth Flow
+## 🔐 Auth Flow
 
 ```
-POST /api/v1/auth/register        → 201 { id, email, full_name, roles, ... }
-POST /api/v1/auth/login           → 200 { access_token, refresh_token }
-GET  /api/v1/auth/me              → 200 { id, email, roles, ... }
-POST /api/v1/auth/refresh         → 200 { access_token, refresh_token }  (rotates!)
-POST /api/v1/auth/logout          → 204 (revokes refresh + blocklists access)
+POST /api/v1/auth/register   → 201 { id, email, full_name, roles, ... }
+POST /api/v1/auth/login      → 200 { access_token, refresh_token }
+GET  /api/v1/auth/me         → 200 { id, email, roles, ... }
+POST /api/v1/auth/refresh    → 200 { access_token, refresh_token }  (rotates!)
+POST /api/v1/auth/logout     → 204 (revokes refresh + blocklists access)
 ```
 
-Access tokens expire in **15 minutes**. Refresh tokens expire in **7 days** and are single-use (rotation on every call).
+- **Access tokens** expire in **15 minutes**
+- **Refresh tokens** expire in **7 days** and are single-use (rotated on every call)
 
 ---
 
-## Endpoint List by Feature
+## 📋 Endpoint List
 
-All endpoints are under `/api/v1/`. Full docs at `http://localhost:5000/docs`.
+All endpoints are under `/api/v1/`. Full interactive docs: `http://localhost:5000/docs`
 
 ### Auth
 | Method | Path | Auth | Description |
@@ -311,7 +339,7 @@ All endpoints are under `/api/v1/`. Full docs at `http://localhost:5000/docs`.
 
 ---
 
-## Angular Integration Guide
+## 🔧 Angular Integration Guide
 
 ### Auth Flow in Angular
 
@@ -330,7 +358,7 @@ All endpoints are under `/api/v1/`. Full docs at `http://localhost:5000/docs`.
 //    - RoleGuard: checks roles claim in JWT payload
 ```
 
-### Pagination Shape (drop-in for Angular Material)
+### Pagination Shape
 
 ```json
 {
@@ -343,13 +371,12 @@ All endpoints are under `/api/v1/`. Full docs at `http://localhost:5000/docs`.
 ```
 
 ```typescript
-// Angular service usage:
 getUsers(page = 1, perPage = 20): Observable<PageResponse<User>> {
   return this.http.get<PageResponse<User>>(`/api/v1/users?page=${page}&per_page=${perPage}`);
 }
 ```
 
-### Error Envelope (map to reactive form errors)
+### Error Envelope
 
 ```json
 {
@@ -365,7 +392,6 @@ getUsers(page = 1, perPage = 20): Observable<PageResponse<User>> {
 ```
 
 ```typescript
-// Angular reactive form error mapping:
 this.apiService.register(data).pipe(
   catchError(err => {
     const details = err.error?.error?.details || {};
@@ -399,7 +425,7 @@ canActivate(route: ActivatedRouteSnapshot): boolean {
 
 ---
 
-## Environment Variables
+## ⚙️ Environment Variables
 
 | Variable | Default | Required in Prod |
 |---|---|---|
@@ -419,7 +445,7 @@ canActivate(route: ActivatedRouteSnapshot): boolean {
 
 ---
 
-## Migrations
+## 🗄️ Migrations
 
 ```bash
 # Create a new migration after model changes:
@@ -435,11 +461,11 @@ flask --app wsgi db downgrade
 flask --app wsgi db history
 ```
 
-> **First migration:** The initial migration enables the `btree_gist` PostgreSQL extension required for booking overlap prevention. Always apply migrations on Postgres — SQLite is for unit tests only.
+> **Note:** The initial migration enables the `btree_gist` PostgreSQL extension required for booking overlap prevention. Always run migrations on Postgres — SQLite is for unit tests only.
 
 ---
 
-## Security Notes
+## 🔒 Security Notes
 
 - Passwords: **Argon2id** (argon2-cffi)
 - JWT access tokens: **15 min** expiry, blocklisted on logout
@@ -451,7 +477,7 @@ flask --app wsgi db history
 
 ---
 
-## Design Spec & Plan
+## 📚 Design Spec & Plan
 
 - [Design Spec](docs/superpowers/specs/2026-05-09-sportshub-backend-design.md)
 - [Backend Implementation Plan](docs/superpowers/plans/2026-05-09-sportshub-backend.md)
